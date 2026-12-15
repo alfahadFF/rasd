@@ -1,0 +1,9 @@
+@echo off
+title Earth Studio Desktop (Python Real-Data Terrain & Mapping)
+echo Installing required Python packages if missing...
+python -m pip install -r requirements.txt
+echo Verifying North-Up orientation...
+python verify_orientation.py
+echo Launching Earth Studio Desktop GUI...
+python earth_studio_gui.py
+pause

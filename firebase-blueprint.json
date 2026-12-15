@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "SavedSite": {
+      "title": "SavedSite",
+      "description": "Private site survey bookmark saved exclusively by the system owner.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the sole owner."
+        },
+        "siteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier for the saved site record."
+        },
+        "locationName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Human-readable name of the surveyed location."
+        },
+        "lat": {
+          "type": "number",
+          "description": "WGS-84 latitude in decimal degrees."
+        },
+        "lng": {
+          "type": "number",
+          "description": "WGS-84 longitude in decimal degrees."
+        },
+        "radiusMeters": {
+          "type": "number",
+          "description": "Survey radius in meters."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional owner notes for this location."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the site bookmark was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the site bookmark was last updated."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "siteId",
+        "locationName",
+        "lat",
+        "lng",
+        "radiusMeters",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/savedSites/{siteId}": {
+      "schema": {
+        "$ref": "#/entities/SavedSite"
+      },
+      "description": "Owner-only private collection of surveyed site coordinates and notes."
+    }
+  }
+}
